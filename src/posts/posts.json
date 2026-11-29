@@ -1,0 +1,8 @@
+{
+  "layout": "post.njk",
+  "permalink": "/blog/{{ page.fileSlug }}/",
+  "tags": "post",
+  "eleventyComputed": {
+    "pageTitle": "{{ title }} — Joseph Broder"
+  }
+}

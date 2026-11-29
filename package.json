@@ -1,0 +1,16 @@
+{
+  "name": "personal-website",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i src/styles/site.css -o src/css/site.css --minify && eleventy",
+    "dev": "tailwindcss -i src/styles/site.css -o src/css/site.css && concurrently -k \"tailwindcss -i src/styles/site.css -o src/css/site.css --watch\" \"eleventy --serve --port=8080\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@tailwindcss/cli": "4.3.5",
+    "concurrently": "10.0.7",
+    "tailwindcss": "4.3.5"
+  }
+}

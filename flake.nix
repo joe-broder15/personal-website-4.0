@@ -29,6 +29,7 @@
               ];
             };
             npmDepsHash = "sha256-abP9xkOlU6VONBclMfOUpkdsydXCx7Rih8u2jxTPmDI=";
+            nodejs = pkgs.nodejs_24;
             env.NODE_ENV = "development";
             installPhase = ''
               mkdir -p "$out"

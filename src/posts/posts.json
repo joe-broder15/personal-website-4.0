@@ -3,6 +3,6 @@
   "permalink": "/blog/{{ page.fileSlug }}/",
   "tags": "post",
   "eleventyComputed": {
-    "pageTitle": "{{ title }} — Joseph Broder"
+    "pageTitle": "{{ title | safe }} — Joseph Broder"
   }
 }

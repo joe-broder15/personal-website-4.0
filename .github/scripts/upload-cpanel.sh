@@ -135,9 +135,8 @@ cleanup() {
 trap cleanup EXIT
 
 # Nix dates every output file 1970-01-01 00:00:01, and lftp stores that
-# timestamp with SITE UTIME. LiteSpeed serves HTML with that date, but
-# text/css with it returns 500. A stylesheet with a normal modification
-# time is served. Copy the build and stamp it so the upload is current.
+# timestamp with SITE UTIME. Copy the build and stamp it so the files on
+# the server have a current modification time.
 stage="$(mktemp -d)"
 cp -a "${local_dir}/." "$stage/"
 chmod -R u+w "$stage"

@@ -116,6 +116,7 @@ lftp_quote() {
 }
 
 script_file=""
+stage=""
 cleaned=0
 cleanup() {
   local status=$?
@@ -126,9 +127,21 @@ cleanup() {
   if [[ -n "$script_file" ]]; then
     rm -f "$script_file"
   fi
+  if [[ -n "$stage" ]]; then
+    rm -rf "$stage"
+  fi
   exit "$status"
 }
 trap cleanup EXIT
+
+# Nix dates every output file 1970-01-01 00:00:01, and lftp stores that
+# timestamp with SITE UTIME. LiteSpeed serves HTML with that date, but
+# text/css with it returns 500. A stylesheet with a normal modification
+# time is served. Copy the build and stamp it so the upload is current.
+stage="$(mktemp -d)"
+cp -a "${local_dir}/." "$stage/"
+chmod -R u+w "$stage"
+find "$stage" -exec touch {} +
 
 scheme="$protocol"
 if [[ "$protocol" == "ftps" ]]; then
@@ -168,7 +181,7 @@ script_file="$(mktemp)"
   # One -u argument, split on the first comma. The password stays in this
   # mode-600 script and is not passed on the lftp command line.
   printf 'open -u %s %s\n' "$(lftp_quote "${user},${password}")" "${scheme}://${host}:${port}"
-  printf 'lcd %s\n' "$(lftp_quote "$local_dir")"
+  printf 'lcd %s\n' "$(lftp_quote "$stage")"
   if [[ "$remote_dir" != "." ]]; then
     printf 'mkdir -p -f %s\n' "$(lftp_quote "$remote_dir")"
   fi

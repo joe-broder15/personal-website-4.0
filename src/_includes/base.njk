@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if pageTitle %}{{ pageTitle }}{% else %}{{ title }}{% endif %}</title>
-  <link rel="stylesheet" href="/css/site.css">
+  {% inlineCss %}
 </head>
 <body class="bg-neutral-950 font-sans text-neutral-300">
   <div class="mx-auto max-w-[850px] px-4 py-8 md:px-10 md:py-16">

@@ -5,6 +5,9 @@
 # ftp:ssl-force). Namecheap calls that FTPES. lftp's ftps:// scheme is
 # implicit TLS on port 990, which Namecheap shared hosting does not use.
 # SFTP uses port 21098 unless CPANEL_PORT is set (Namecheap shared hosting).
+# The certificate chain is verified. The hostname is not: Namecheap's FTP
+# certificate is for the server name, and CPANEL_HOST is often a different
+# name for the same account.
 set -euo pipefail
 umask 077
 
@@ -149,7 +152,8 @@ script_file="$(mktemp)"
         'set ftp:ssl-force yes' \
         'set ftp:ssl-protect-data yes' \
         'set ftp:ssl-protect-list yes' \
-        'set ssl:verify-certificate yes'
+        'set ssl:verify-certificate yes' \
+        'set ssl:check-hostname no'
       ;;
     ftp)
       printf '%s\n' \

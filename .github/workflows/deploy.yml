@@ -10,6 +10,7 @@
 #   CPANEL_REMOTE_DIR   default public_html
 #   CPANEL_PROTOCOL     ftps (default), ftp, or sftp
 #   CPANEL_PORT         default 21 for ftp/ftps, 21098 for sftp
+# FTPS checks the certificate chain and does not require its name to match CPANEL_HOST.
 
 name: Deploy
 

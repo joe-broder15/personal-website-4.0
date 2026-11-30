@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tailwindcss -i src/styles/site.css -o src/css/site.css --minify && eleventy",
+    "build": "tailwindcss -i src/styles/site.css -o src/css/site.css --minify && node scripts/plain-css.mjs && eleventy",
     "dev": "tailwindcss -i src/styles/site.css -o src/css/site.css && concurrently -k \"tailwindcss -i src/styles/site.css -o src/css/site.css --watch\" \"eleventy --serve --port=8080\""
   },
   "devDependencies": {

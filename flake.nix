@@ -25,6 +25,7 @@
                 ./package.json
                 ./package-lock.json
                 ./eleventy.config.js
+                ./scripts/plain-css.mjs
                 ./src
               ];
             };

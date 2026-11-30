@@ -1,0 +1,58 @@
+# Build the static site and publish it to Namecheap cPanel.
+#
+# Push to main or master: nix build, then upload ./result.
+# Pull requests: nix build only. The upload step does not run.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CPANEL_HOST         server hostname, required
+#   CPANEL_USERNAME     cPanel or FTP username, required
+#   CPANEL_PASSWORD     password for that account, required
+#   CPANEL_REMOTE_DIR   default public_html
+#   CPANEL_PROTOCOL     ftps (default), ftp, or sftp
+#   CPANEL_PORT         default 21 for ftp/ftps, 21098 for sftp
+
+name: Deploy
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel-deploy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      # install-nix-action enables flakes. This step is the site build.
+      - name: Build site
+        run: nix build
+
+      - name: Upload to Namecheap cPanel
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.CPANEL_PASSWORD }}
+          CPANEL_REMOTE_DIR: ${{ secrets.CPANEL_REMOTE_DIR }}
+          CPANEL_PROTOCOL: ${{ secrets.CPANEL_PROTOCOL }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
+        run: |
+          set -euo pipefail
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq lftp
+          bash .github/scripts/upload-cpanel.sh

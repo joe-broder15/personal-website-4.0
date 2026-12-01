@@ -1,2 +1,30 @@
 @import "tailwindcss";
-@source "../**/*.{njk,md,html}";
+@source "../**/*.{md,html}";
+
+/* Homepage Markdown sections. The photo and link row stay HTML so their
+   utilities are unchanged; these rules match the old section classes. */
+@layer components {
+  .content-section {
+    @apply mt-12;
+  }
+
+  .content-section > h2 {
+    @apply mb-6 border-b border-neutral-800 pb-2 text-2xl font-semibold text-neutral-100;
+  }
+
+  .content-section > p {
+    @apply mb-6 text-lg;
+  }
+
+  .content-section > p:has(+ ul) {
+    @apply mb-4;
+  }
+
+  .content-section > blockquote {
+    @apply mb-6 border-l-4 border-neutral-300 pl-6 italic text-neutral-400;
+  }
+
+  .content-section > ul {
+    @apply list-disc space-y-1 pl-6 text-lg;
+  }
+}

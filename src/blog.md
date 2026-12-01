@@ -1,6 +1,6 @@
 ---
 title: Blog — Joseph Broder
-layout: base.njk
+layout: base.html
 permalink: /blog/
 ---
 <header class="mb-10">

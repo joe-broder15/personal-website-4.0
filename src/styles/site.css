@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../**/*.{njk,md,html}";
+@source "../**/*.{md,html}";
 
 /* Homepage Markdown sections. The photo and link row stay HTML so their
    utilities are unchanged; these rules match the old section classes. */
